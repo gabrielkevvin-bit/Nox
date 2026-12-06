@@ -1,1 +1,3 @@
-"""Packaged PostgreSQL schema for NOX V2."""
+"""NOX V2 domain package."""
+
+__version__ = "2.0.0"
