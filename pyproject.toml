@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nox-discord-bot"
+version = "2.0.0"
+description = "NOX V2 intelligent Discord community bot"
+requires-python = ">=3.11"
+dependencies = [
+  "discord.py>=2.4,<3",
+  "asyncpg>=0.29,<1",
+  "python-dotenv>=1,<2",
+  "google-genai>=3.3,<4",
+  "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "pytest-asyncio>=0.23,<2", "ruff>=0.6,<1"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.setuptools.package-data]
+database = ["schema.sql"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nox*", "database*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["__pycache__/*", "*.py[cod]"]
+
+[tool.setuptools]
+include-package-data = false

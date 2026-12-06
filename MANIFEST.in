@@ -1,0 +1,8 @@
+include README.md requirements.txt .env.example Dockerfile compose.yaml
+recursive-include database *.sql
+recursive-include scripts *.py *.sh
+global-exclude __pycache__/*
+global-exclude *.py[cod]
+prune .pytest_cache
+prune build
+prune *.egg-info
