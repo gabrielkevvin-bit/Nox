@@ -390,3 +390,13 @@ ALTER TABLE ai_usage ENABLE ROW LEVEL SECURITY;
 
 -- Keep owner inventory quantities effectively unbounded; application code casts to Python int.
 ALTER TABLE inventory ALTER COLUMN quantity TYPE NUMERIC USING quantity::NUMERIC;
+CREATE TABLE IF NOT EXISTS daily_checkin_events (
+    guild_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    checkin_date DATE NOT NULL DEFAULT CURRENT_DATE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (guild_id, user_id, checkin_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_checkin_events_date
+    ON daily_checkin_events (guild_id, checkin_date);
